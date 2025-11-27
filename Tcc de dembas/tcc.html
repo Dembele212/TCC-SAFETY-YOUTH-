@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFETY YOUTH | Proteja Crianças e Adolescentes</title>
+    <style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        font-family: Arial, sans-serif;
+        background-color: #f7f7f7;
+    }
+
+    /* Tela de carregamento */
+    #loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #004aad, #0099ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        color: #fff;
+        font-size: 1.2em;
+        z-index: 10;
+        transition: opacity 0.6s ease;
+    }
+
+    .spinner {
+        border: 6px solid rgba(22, 21, 21, 0.2);
+        border-top: 6px solid #fff;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        animation: spin 1s linear infinite;
+        margin: 20px 0;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .fade-out {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    header {
+        background-color: #004aad;
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+    }
+
+    nav {
+        background-color: #0099ff;
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    nav a {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+    section {
+        padding: 40px 20px;
+        max-width: 900px;
+        margin: auto;
+        line-height: 1.6;
+    }
+
+    section h2 {
+        color: #004aad;
+        margin-bottom: 10px;
+    }
+
+    section img {
+        width: 100%;
+        max-width: 600px;
+        border-radius: 10px;
+        margin: 20px 0;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    footer {
+        background-color: #004aad;
+        color: #ece4e4;
+        text-align: center;
+        padding: 15px;
+        font-size: 0.9em;
+        margin-top: 40px;
+    }
+
+    /* Estilo do formulário */
+    .card {
+        background: #fff;
+        max-width: 750px;
+        margin: 50px auto;
+        padding: 30px 35px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    h2 {
+        color: #004aad;
+        font-size: 1.6em;
+        margin-bottom: 10px;
+    }
+
+    p.small {
+        color: #1d1c1c;
+        font-size: 0.95em;
+        margin-bottom: 20px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 18px;
+    }
+
+    label {
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #003c91;
+    }
+
+    input, textarea, select {
+        padding: 10px 12px;
+        border: 1px solid #181a1b;
+        border-radius: 8px;
+        font-size: 1em;
+        transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        border-color: #0077e6;
+        box-shadow: 0 0 0 3px rgba(0, 119, 230, 0.15);
+        outline: none;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .small {
+        font-size: 0.85em;
+        color: #020202;
+        margin-top: 5px;
+    }
+
+    .row {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .col {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .btn-primary, .btn-ghost {
+        border: none;
+        border-radius: 8px;
+        padding: 10px 18px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-primary {
+        background: #004aad;
+        color: #fff;
+    }
+
+    .btn-primary:hover {
+        background: #0077e6;
+        transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+        background: #e9eef5;
+        color: #333;
+    }
+
+    .btn-ghost:hover {
+        background: #d8e2ee;
+    }
+
+    .badge {
+        background: #cfe5ff;
+        color: #004aad;
+        font-weight: bold;
+        border-radius: 12px;
+        padding: 6px 12px;
+        font-size: 0.85em;
+    }
+
+    #status {
+        margin-top: 12px;
+        font-size: 0.95em;
+    }
+    /* -------- Estilo do Botão do Pânico -------- */
+.panic-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.panic-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-size: 28px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 20px red;
+    animation: alerta 1s infinite alternate;
+}
+
+@keyframes alerta {
+    0% { box-shadow: 0 0 10px red; transform: scale(1); }
+    100% { box-shadow: 0 0 30px red; transform: scale(1.05); }
+}
+
+.panic-btn:active {
+    transform: scale(0.95);
+}
+
+#msg {
+    margin-top: 15px;
+    font-size: 17px;
+    color: #444;
+    display: none;
+}
+    </style>
+</head>
+<body>
+    <!-- Tela de carregamento -->
+    <div id="loader">
+    <img id="logo" src="https://i.postimg.cc/y8SFyzy2/1000542847-removebg-preview.png" alt="Logo Previna-se" width="200">
+    <div class="spinner"></div>
+    <p>Carregando conteúdo...</p>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div id="content" style="display:none;">
+    <header>
+        <h1> SAFETY YOUTH </h1>
+        <p>Juntos contra a violência virtual infantil e adolescente</p>
+    </header>
+
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#denunciar">Denunciar</a>
+    </nav>
+
+    <section id="sobre">
+        <h2>Sobre o SAFETY YOUTH  </h2>
+        <p>O SAFETY YOUTH  é uma iniciativa voltada à conscientização e denúncia de casos de violência virtual contra crianças e adolescentes. Nosso objetivo é oferecer informação, apoio e um canal seguro para denúncias.</p>
+        <img src="https://i.postimg.cc/zXV1XdqG/images-(5).jpg" alt="imagem.logo" height="280"
+    </section>
+
+    <section id="Violencia virtual"
+    <p>
+        A violência virtual contra crianças e adolescentes é um problema que cresce a cada ano,
+        impulsionado pelo acesso cada vez mais precoce à internet e pelo uso constante de celulares,
+        computadores e redes sociais. Embora o ambiente digital ofereça inúmeras oportunidades de aprendizado,
+        diversão e comunicação, ele também expõe jovens a situações perigosas que podem causar danos emocionais,
+        psicológicos e até físicos.
+    </p>
+
+    <h2>O que é violência virtual?</h2>
+    <p>
+        Violência virtual é qualquer ação realizada por meio da internet ou dispositivos digitais que
+        cause sofrimento, humilhação, ameaça, exposição indevida ou manipulação de crianças e adolescentes.
+        Ela pode acontecer em redes sociais, aplicativos de mensagens, jogos online, plataformas de vídeo,
+        entre outros espaços virtuais.
+    </p>
+
+    <h2>Principais tipos de violência virtual</h2>
+    <img src="https://i.postimg.cc/26yFsBfQ/images-(10).jpg" alt="imagem.logo" height="300"
+
+    <p><strong>• Cyberbullying:</strong> insultos, humilhações, ataques e ofensas repetidas, que prejudicam a autoestima e o bem-estar emocional.</p>
+    <p><strong>• Exposição de imagens sem consentimento:</strong> fotos ou vídeos divulgados sem autorização, gerando vergonha, medo e danos psicológicos profundos.</p>
+    <p><strong>• Grooming:</strong> aproximação de adultos que tentam ganhar a confiança da criança ou adolescente com intenções de abuso sexual.</p>
+    <p><strong>• Ameaças e extorsão (sextorsão):</strong> quando o agressor usa imagens íntimas para pressionar a vítima a enviar mais conteúdos, dinheiro ou favores.</p>
+    <p><strong>• Discriminação e discursos de ódio:</strong> ataques motivados por aparência, raça, gênero, orientação sexual, deficiência e outras características.</p>
+    <p><strong>• Jogos perigosos e desafios online:</strong> conteúdos que incentivam práticas autodestrutivas ou comportamentos de risco.</p>
+
+    <h2>Impactos na vida das vítimas</h2>
+    <img src="https://i.postimg.cc/k4PqZWSz/images-(8).jpg" alt="imagem.logo" height="300"
+    <p>
+        Os impactos da violência virtual podem ser tão graves quanto — ou até piores — do que os da violência presencial,
+        pois a internet amplia o alcance e a velocidade da exposição. 
+        Muitas vítimas sentem medo, vergonha, angústia, isolamento social e queda no rendimento escolar.
+        Em casos mais graves, podem surgir ansiedade, depressão e pensamentos autodestrutivos.
+    </p>
+
+    <p>
+        Além disso, quando uma imagem ou comentário ofensivo é publicado online, ele pode ser multiplicado e compartilhado
+        por muitas pessoas rapidamente, o que intensifica o sofrimento da criança ou adolescente.
+    </p>
+
+    <h2>Como prevenir?</h2>
+    <p>
+        A prevenção da violência virtual envolve diálogo constante, orientação e acompanhamento dos responsáveis.
+        É importante que crianças e adolescentes entendam que não estão sozinhos e que sempre podem pedir ajuda.
+    </p>
+
+    <p>
+        Entre as principais formas de prevenção, destacam-se:
+    </p>
+
+    <p><strong>• Conversas abertas:</strong> manter diálogo sobre riscos na internet e incentivar a comunicação quando algo causar desconforto.</p>
+    <p><strong>• Privacidade:</strong> ensinar a não compartilhar dados pessoais, fotos íntimas ou informações sensíveis.</p>
+    <p><strong>• Configurações de segurança:</strong> orientar sobre senhas fortes, contas privadas e bloqueio de desconhecidos.</p>
+    <p><strong>• Monitoramento responsável:</strong> acompanhar uso das redes sociais sem invadir completamente a privacidade.</p>
+    <p><strong>• Denúncia:</strong> orientar como denunciar perfis, mensagens e conteúdos abusivos em plataformas.</p>
+
+    <h2>O papel da sociedade</h2>
+        <img src="https://i.postimg.cc/kX6YVzzp/images-(9).jpg" alt="imagem.logo" height="300"
+    <p>
+        A violência virtual não é um problema apenas da família.  
+        A escola, a comunidade e as plataformas digitais também têm responsabilidade em criar um ambiente seguro.
+        Professores devem estar atentos a sinais de sofrimento emocional e promover ações de conscientização.
+        Empresas de tecnologia precisam melhorar seus sistemas de denúncia e punição a agressores.
+    </p>
+
+    <p>
+        Combater a violência virtual é uma missão coletiva.  
+        Quando cuidamos da segurança digital das crianças e adolescentes, protegemos também o futuro da nossa sociedade.
+    </p>
+        </ul>
+    </section>
+
+    <section id="denunciar" class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Escreva sua Denúncia</h2>
+        <p class="small">
+        Você pode enviar esta denúncia de forma anônima. Forneça o máximo de detalhes possível para ajudar nas investigações.
+        </p>
+
+        <form id="reportForm" enctype="multipart/form-data" novalidate>
+        <div class="field">
+        <label for="tipo">Tipo de denúncia</label>
+        <select id="tipo" name="tipo" required>
+            <option value="">— selecione —</option>
+            <option>Abuso sexual</option>
+            <option>Exploração financeira</option>
+            <option>Assédio/ameaça</option>
+            <option>Conteúdo sexual envolvendo menor</option>
+            <option>Outros</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="descricao">Descrição (o que aconteceu?)</label>
+            <textarea id="descricao" name="descricao" placeholder="Detalhe local, data, pessoas envolvidas, perfis/links, provas..." required></textarea>
+            <div class="small">Evite enviar dados de terceiros que possam expor outras pessoas sem necessidade.</div>
+        </div>
+
+        <div class="row">
+            <div class="col field">
+            <label for="idade">Idade aproximada da vítima</label>
+            <input id="idade" name="idade" type="text" placeholder="Ex: 13, 16" />
+            </div>
+            <div class="col field">
+            <label for="local">Local (cidade / bairro)</label>
+            <input id="local" name="local" type="text" placeholder="Cidade, bairro, endereço aproximado" />
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="contato">Seu contato (opcional)</label>
+            <input id="contato" name="contato" type="text" placeholder="E-mail ou telefone — opcional" />
+        </div>
+
+        <div class="field">
+            <label for="provas">Anexar provas (fotos, prints, links)</label>
+            <input id="provas" name="provas" type="file" accept="image/*,video/*,application/pdf" multiple />
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+            <button type="submit" class="btn-primary">Enviar denúncia</button>
+            <button type="button" class="btn-ghost" onclick="resetForm()">Limpar</button>
+            <div style="margin-left:auto"><span class="badge">Anônimo disponível</span></div>
+        </div>
+
+        <div id="status" role="status" aria-live="polite"></div>
+        </form>
+    </section>
+    <!-- ========== BOTÃO DO PÂNICO INTEGRADO ========== -->
+<section id="panico">
+    <h2>🚨 Botão do Pânico</h2>
+    <p>Use somente em situação real de emergência!</p>
+
+    <div class="panic-container">
+        <button class="panic-btn" onclick="acionarPanico()">
+            Acessar Polícia BA
+      
+        </button>
+        <p id="msg">Obtendo sua localização... ⏳</p>
+    </div>
+</section>
+
+    <footer>
+        &copy; 2025 Safety — Todos os direitos reservados.
+    </footer>
+    </div>
+
+    <script>
+    // Tela de carregamento
+    const loader = document.getElementById('loader');
+    const content = document.getElementById('content');
+
+    window.addEventListener('load', () => {
+        loader.classList.add('fade-out');
+        setTimeout(() => {
+        loader.style.display = 'none';
+        content.style.display = 'block';
+        }, 600);
+    });
+
+    // Formulário de denúncia (simulação)
+    const form = document.getElementById('reportForm');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.textContent = 'Enviando...';
+        status.style.color = '#004aad';
+
+        setTimeout(() => {
+        status.textContent = 'Denúncia enviada com sucesso. Obrigado pela colaboração.';
+        status.style.color = '#0a7b0a';
+        form.reset();
+        }, 1500);
+    });
+
+    function resetForm() {
+        form.reset();
+        status.textContent = '';
+        status.style.color = '';
+    }
+        // Função do botão do pânico
+    function acionarPanico() {
+      document.getElementById("msg").style.display = "block";
+      // Redireciona para o site da Polícia Militar da Bahia
+      window.location.href = "http://www.pm.ba.gov.br/";
+    }
+    </script>
+    
+  
+</body>
+</html>
